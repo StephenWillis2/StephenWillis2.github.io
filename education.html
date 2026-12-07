@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stephen Willis | Engineering Portfolio</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cnm: {
+              blue: '#005596',
+              gold: '#FDB913',
+                },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Streamlined typography: slightly enlarge small utility text for readability. */
+    .text-xs { font-size: 0.8rem !important; line-height: 1.25rem !important; }
+    .text-sm { font-size: 0.925rem !important; line-height: 1.5rem !important; }
+
+    /* Print formatting for Resume & Cover Letter */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .print-active,
+      .print-active * {
+        visibility: visible;
+      }
+      .print-active {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #111827 !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800   font-sans antialiased transition-colors duration-300 selection:bg-blue-600 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar (Prominent Sticky Nav with Scroll-Spy & LinkedIn CTA) -->
+  <header id="main-navbar" class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/95  border-b border-slate-200  shadow-sm transition-all duration-300 no-print">
+    <!-- Subtle CNM Blue & Gold Top Accent Bar -->
+    <div class="h-1 w-full bg-gradient-to-r from-cnm-blue via-blue-500 to-cnm-gold"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[68px] gap-3">
+        <!-- Brand / Initials -->
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cnm-blue to-indigo-700 flex items-center justify-center text-white font-extrabold text-base sm:text-lg shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform">
+            <span>SW</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900  leading-tight">Stephen Willis</span>
+            <span class="text-[11px] font-semibold text-cnm-blue  tracking-wide">Engineering Portfolio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links with Pill Indicators -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1 bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/70">
+          <a href="index.html" data-nav-target="hero" class="nav-link px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900">
+            Home
+          </a>
+<a href="experience.html" data-nav-target="experience" class="nav-link px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900">
+            Experience
+          </a>
+<a href="education.html" data-nav-target="education" class="nav-link px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 active-nav bg-white text-blue-600 shadow-sm">
+            Education &amp; Projects
+          </a>
+        </nav>
+
+        <!-- Utility Controls: LinkedIn, Print Resume, Theme Toggle & Hamburger -->
+        <div class="flex items-center gap-2">
+          <!-- LinkedIn Button with Official LinkedIn Logo -->
+          <a
+            href="https://www.linkedin.com/in/stephen-willis-b819b240b"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Connect with Stephen Willis on LinkedIn"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0A66C2] hover:bg-[#004182] text-white shadow-sm shadow-[#0A66C2]/25 transition-all"
+          >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <!-- Quick Print Resume Icon Button -->
+          <button
+            onclick="printResumeFromAnyPage()"
+            title="Print / Save Resume PDF"
+            aria-label="Print Resume"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200   text-slate-700  border border-slate-200  transition-colors cursor-pointer"
+          >
+            <i data-lucide="printer" class="w-4 h-4 text-blue-600"></i>
+            <span class="hidden md:inline">Print Resume</span>
+          </button>
+
+          <!-- Mobile / Tablet Hamburger Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle Navigation Menu"
+            class="xl:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200   text-slate-700  border border-slate-200  transition-colors cursor-pointer"
+          >
+            <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5 block"></i>
+            <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile / Tablet Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200  bg-white/98  backdrop-blur-xl px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+      <a href="index.html" data-nav-target="hero" onclick="closeMobileMenu()" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        <span>Home</span>
+        <i data-lucide="home" class="w-4 h-4"></i>
+      </a>
+<a href="experience.html" data-nav-target="experience" onclick="closeMobileMenu()" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        <span>Experience</span>
+        <i data-lucide="briefcase" class="w-4 h-4"></i>
+      </a>
+<a href="education.html" data-nav-target="education" onclick="closeMobileMenu()" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-blue-50 text-blue-600">
+        <span>Education &amp; Projects</span>
+        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+      </a>
+
+      <!-- Mobile Quick Action Row -->
+      <div class="pt-3 mt-2 border-t border-slate-200  grid grid-cols-2 gap-2">
+        <a
+          href="https://www.linkedin.com/in/stephen-willis-b819b240b"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#0A66C2] hover:bg-[#004182] text-white shadow-sm"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+        <button onclick="printResumeFromAnyPage(); closeMobileMenu();" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100  text-slate-800  border border-slate-200  cursor-pointer">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Print Resume</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+<section id="education" class="scroll-mt-24 space-y-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Academic Background &amp; Semiconductor Cleanroom Labs</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900  mt-1">
+          Education &amp; Projects Completed at CNM
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600  mt-1 max-w-3xl">
+          Pursuing an Engineering Associate of Science alongside specialized Engineering Technician and Explosives Technician certificates at Central New Mexico Community College (CNM), featuring hands-on semiconductor cleanroom fabrication labs.
+        </p>
+      </div>
+
+      <!-- Degree & Certificate Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- CNM Degree -->
+        <div class="rounded-2xl bg-white  border border-slate-200/80  p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-xl bg-blue-50  text-cnm-blue  flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50  text-blue-700">
+              In Progress
+            </span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">
+            Engineering Associate of Science
+          </h3>
+          <p class="text-xs font-semibold text-cnm-blue">
+            Central New Mexico Community College (CNM)
+          </p>
+          <p class="text-xs sm:text-sm text-slate-600  leading-relaxed">
+            Declared Engineering Major focusing on calculus-based physics, CAD engineering graphics, electronics, and hands-on microfabrication cleanroom instrumentation.
+          </p>
+        </div>
+
+        <!-- CNM Certificates -->
+        <div class="rounded-2xl bg-white  border border-slate-200/80  p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-xl bg-amber-50  text-amber-600  flex items-center justify-center">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50  text-amber-700">
+              In Progress
+            </span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">
+            Engineering &amp; Explosives Technician Certificates
+          </h3>
+          <p class="text-xs font-semibold text-cnm-blue">
+            CNM Certificate Programs
+          </p>
+          <p class="text-xs sm:text-sm text-slate-600  leading-relaxed">
+            Dual technical specialization covering semiconductor photolithography, wet chemical etching, profilometry, and energetic materials handling &amp; safety protocols.
+          </p>
+        </div>
+
+        <!-- High School GED -->
+        <div class="rounded-2xl bg-white  border border-slate-200/80  p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50  text-emerald-600  flex items-center justify-center">
+              <i data-lucide="badge-check" class="w-6 h-6"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50  text-slate-600">
+              May 2023
+            </span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">
+            High School Equivalency (GED)
+          </h3>
+          <p class="text-xs font-semibold text-cnm-blue">
+            New Mexico High School Credential
+          </p>
+          <p class="text-xs sm:text-sm text-slate-600  leading-relaxed">
+            Completed high school credential in May 2023 before launching full-time technical repair work and advancing into CNM engineering &amp; Los Alamos National Labs R&amp;D.
+          </p>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           PROJECTS COMPLETED AT CNM
+      ==================================================================== -->
+      <div class="pt-4 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cnm-blue">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span>CNM Cleanroom &amp; Technical Writing Portfolio</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Projects Completed at CNM</h3>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200/70 self-start sm:self-auto">Project reports &amp; technical documentation</span>
+        </div>
+
+        <!-- PROJECT 1: RAVEN PAPER AIRPLANE INSTRUCTION SET -->
+        <article class="rounded-3xl bg-white border border-slate-200/80 shadow-lg overflow-hidden">
+          <div class="bg-gradient-to-r from-slate-800 to-slate-700 px-6 sm:px-8 py-5 text-white flex flex-wrap items-center justify-between gap-3">
+            <div><span class="text-xs font-bold uppercase tracking-wider text-amber-300">Technical Writing • Instruction Set • November 22, 2026</span><h4 class="text-xl sm:text-2xl font-extrabold mt-0.5">Raven Paper Airplane Instruction Guide</h4></div>
+            <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15">Technical Documentation</span><span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15">Instruction Set</span></div>
+          </div>
+          <div class="p-6 sm:p-8"><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-4 rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden"><img src="paper-airplane-cover.png" alt="Cover of the Raven Paper Airplane Instruction Guide" class="w-full h-auto max-h-[520px] object-contain object-center bg-white"></div>
+            <div class="lg:col-span-5 space-y-4"><h5 class="text-sm font-extrabold uppercase tracking-wider text-slate-400">Project Overview</h5><p class="text-sm sm:text-base text-slate-600 leading-relaxed">Created a complete step-by-step instruction guide for constructing and flying the Raven (Nakamura Lock) paper airplane. The document is designed for readers with no prior paper-folding experience and includes materials, safety warnings, detailed folding instructions, flight operations, FAQs, a glossary, and an index.</p><p class="text-sm sm:text-base text-slate-600 leading-relaxed">The nine-page instruction set combines technical writing, visual instructions, structured procedures, and troubleshooting guidance into a polished user-facing document.</p></div>
+            <div class="lg:col-span-3 rounded-2xl bg-slate-50 border border-slate-200 p-5"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5"></i></div><div><p class="text-sm font-bold text-slate-900">Instruction Set</p><p class="text-xs text-slate-500">9-page PDF document</p></div></div><div class="flex flex-col gap-2"><a href="Paper Airplane Build Instructions Set.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors"><i data-lucide="external-link" class="w-4 h-4"></i> View PDF</a><a href="Paper Airplane Build Instructions Set.pdf" download class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition-colors"><i data-lucide="download" class="w-4 h-4"></i> Download PDF</a></div></div>
+          </div></div>
+        </article>
+
+        <!-- PROJECT 2: SPIN COATING & FILM THICKNESS -->
+        <article class="rounded-3xl bg-white border border-slate-200/80 shadow-lg overflow-hidden">
+          <div class="bg-gradient-to-r from-cnm-blue to-indigo-800 px-6 sm:px-8 py-5 text-white flex flex-wrap items-center justify-between gap-3"><div><span class="text-xs font-bold uppercase tracking-wider text-amber-300">Methods in Engineering Tech II • October 21, 2026</span><h4 class="text-xl sm:text-2xl font-extrabold mt-0.5">Spin Coating &amp; Film Thickness</h4></div><div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15">Cleanroom Lab</span><span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15">Thin-Film Metrology</span></div></div>
+          <div class="p-6 sm:p-8"><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-4 rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden"><img src="spin-coating-cover.png" alt="Cover of the Spin Coating and Film Thickness report" class="w-full h-auto max-h-[520px] object-contain object-center bg-white"></div>
+            <div class="lg:col-span-5 space-y-4"><h5 class="text-sm font-extrabold uppercase tracking-wider text-slate-400">Project Overview</h5><p class="text-sm sm:text-base text-slate-600 leading-relaxed">Investigated photoresist film thickness by spin-coating 4-inch silicon wafers at <strong>750, 1000, 2000, 3000, and 4000 RPM</strong>. The experiment used AZ1518 photoresist and measured surface features with a profilometer and optical microscope/ImageJ.</p><p class="text-sm sm:text-base text-slate-600 leading-relaxed">The report found that higher spin speeds produced thinner, more uniform photoresist layers. The 2000–4000 RPM runs produced smoother thickness profiles, while the 750–1000 RPM runs showed pooling and greater variation.</p></div>
+            <div class="lg:col-span-3 rounded-2xl bg-slate-50 border border-slate-200 p-5"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5"></i></div><div><p class="text-sm font-bold text-slate-900">Lab Report</p><p class="text-xs text-slate-500">9-page PDF report</p></div></div><div class="flex flex-col gap-2"><a href="SPIN COATING &amp; FILM THICKNESS Report.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors"><i data-lucide="external-link" class="w-4 h-4"></i> View PDF</a><a href="SPIN COATING &amp; FILM THICKNESS Report.pdf" download class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition-colors"><i data-lucide="download" class="w-4 h-4"></i> Download PDF</a></div></div>
+          </div></div>
+        </article>
+
+        <!-- PROJECT 3: BOE WET ETCH LAB REPORT -->
+        <article class="rounded-3xl bg-white border border-slate-200/80 shadow-lg overflow-hidden">
+          <div class="bg-gradient-to-r from-indigo-800 to-slate-800 px-6 sm:px-8 py-5 text-white flex flex-wrap items-center justify-between gap-3"><div><span class="text-xs font-bold uppercase tracking-wider text-amber-300">Methods in Engineering Tech II • November 30, 2026</span><h4 class="text-xl sm:text-2xl font-extrabold mt-0.5">BOE Wet Etch Lab Report</h4></div><div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15">Semiconductor Processing</span><span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15">Wet Etching</span></div></div>
+          <div class="p-6 sm:p-8"><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-4 rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden"><img src="boe-wet-etch-cover.png" alt="Cover of the BOE Wet Etch Lab Report" class="w-full h-auto max-h-[520px] object-contain object-center bg-white"></div>
+            <div class="lg:col-span-5 space-y-4"><h5 class="text-sm font-extrabold uppercase tracking-wider text-slate-400">Project Overview</h5><p class="text-sm sm:text-base text-slate-600 leading-relaxed">Investigated buffered oxide etch (BOE) of silicon dioxide (SiO<sub>2</sub>) on 4-inch semiconductor wafers. The experiment used a custom CNM photomask and characterized features at five locations across each wafer using a microscope and profilometer.</p><p class="text-sm sm:text-base text-slate-600 leading-relaxed">Five timed etches were performed at <strong>91, 182, 273, 364, and 455 seconds</strong>. The report evaluates feature height, oxide removal, wafer-to-wafer variation, and experimental etch rate.</p></div>
+            <div class="lg:col-span-3 rounded-2xl bg-slate-50 border border-slate-200 p-5"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5"></i></div><div><p class="text-sm font-bold text-slate-900">Lab Report</p><p class="text-xs text-slate-500">12-page PDF report</p></div></div><div class="flex flex-col gap-2"><a href="BOE Wet  Etch Lab Report.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors"><i data-lucide="external-link" class="w-4 h-4"></i> View PDF</a><a href="BOE Wet  Etch Lab Report.pdf" download class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition-colors"><i data-lucide="download" class="w-4 h-4"></i> Download PDF</a></div></div>
+          </div></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 py-8 mt-16 no-print bg-white/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <p class="text-xs sm:text-sm text-slate-500 text-center lg:text-left lg:flex-1">
+          2026 Stephen Willis &bull; Central New Mexico Community College (CNM) Engineering Portfolio.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-4 sm:gap-6 shrink-0">
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <a href="index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">
+              <i data-lucide="home" class="w-4 h-4"></i>
+              <span>Home</span>
+            </a>
+            <a href="experience.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">
+              <i data-lucide="briefcase-business" class="w-4 h-4"></i>
+              <span>Experience</span>
+            </a>
+            <a href="education.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              <span>Education &amp; Projects</span>
+            </a>
+          </nav>
+
+          <div class="h-5 w-px bg-slate-200 hidden sm:block" aria-hidden="true"></div>
+
+          <div class="flex items-center justify-center gap-5">
+            <a href="https://www.linkedin.com/in/stephen-willis-b819b240b" target="_blank" rel="noopener noreferrer" aria-label="Stephen Willis on LinkedIn" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0A66C2] hover:underline">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C23.2 0 23.2 23.227 22.222 24h.003z" /></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer" aria-label="Cloudflare" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-orange-600 hover:text-orange-700 hover:underline">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                <path d="M18.5 18.25H7.1a4.35 4.35 0 1 1 1.07-8.57A5.65 5.65 0 0 1 19.1 11.3h.1a3.48 3.48 0 0 1-.7 6.95Z" fill="currentColor" opacity=".95"/>
+                <path d="M6.8 15.25h10.75" stroke="white" stroke-width="1.35" stroke-linecap="round" opacity=".9"/>
+              </svg>
+              <span>Cloudflare</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =====================================================================
+       JAVASCRIPT INTERACTIVITY (READ-ONLY EMPLOYER VIEW)
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initScrollSpy();
+    });
+
+    // -----------------------------------------------------------------------
+    // 1. Navigation Scroll-Spy (Active Section Highlighting)
+    // -----------------------------------------------------------------------
+    function initScrollSpy() {
+      const sectionIds = ['education'];
+      const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+      function updateActiveNav() {
+        const scrollPosition = window.scrollY + 140;
+        let currentId = sectionIds[0];
+
+        for (const section of sections) {
+          if (scrollPosition >= section.offsetTop) {
+            currentId = section.id;
+          }
+        }
+
+        // Update Desktop Pill Links
+        document.querySelectorAll('.nav-link').forEach((link) => {
+          const isMatch = link.dataset.navTarget === currentId;
+          if (isMatch) {
+            link.classList.add('bg-white', '', 'text-blue-600', '', 'shadow-sm');
+            link.classList.remove('text-slate-600', '');
+          } else {
+            link.classList.remove('bg-white', '', 'text-blue-600', '', 'shadow-sm');
+            link.classList.add('text-slate-600', '');
+          }
+        });
+
+        // Update Mobile Menu Links
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          const isMatch = link.dataset.navTarget === currentId;
+          if (isMatch) {
+            link.classList.add('bg-blue-50', '', 'text-blue-600', '');
+            link.classList.remove('text-slate-700', '');
+          } else {
+            link.classList.remove('bg-blue-50', '', 'text-blue-600', '');
+            link.classList.add('text-slate-700', '');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. Toast Notification Helper (Clean replacement for alert())
+    // -----------------------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass =
+        type === 'success'
+          ? 'bg-emerald-600 text-white'
+          : 'bg-slate-900  text-white';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${bgClass}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. Mobile Navigation Toggle
+    // -----------------------------------------------------------------------
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      const isHidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. Clipboard Copy & Print Specific Document
+    // -----------------------------------------------------------------------
+    function copyCoverLetter() {
+      const sheet = document.getElementById('cover-letter-sheet');
+      const text = sheet.innerText;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('Cover letter copied to clipboard!', 'success');
+      } catch (err) {
+        showToast('Unable to copy automatically — please select and copy the text.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function printResumeFromAnyPage() {
+      const target = document.getElementById('resume-sheet');
+      if (target) {
+        printDocument('resume-sheet');
+        return;
+      }
+
+      // The resume lives on Experience, so navigate there when this button is
+      // clicked from Home, Education, or Projects, then print automatically.
+      window.location.href = 'experience.html?print=resume';
+    }
+
+    function printDocument(elementId) {
+      const target = document.getElementById(elementId);
+      if (!target) return;
+
+      target.classList.add('print-active');
+      window.print();
+      target.classList.remove('print-active');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. Contact Form Handler
+    // -----------------------------------------------------------------------
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      showToast(`Thank you, ${name}! Your message has been sent to Stephen Willis.`, 'success');
+      event.target.reset();
+    }
+  </script>
+
+</body>
+</html>
